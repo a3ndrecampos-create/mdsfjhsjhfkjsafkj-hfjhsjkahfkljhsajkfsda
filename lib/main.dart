@@ -46,14 +46,14 @@ class _JogoState extends State<Jogo> {
   Future<void> _abrir() async {
     await Future<void>.value();
     if (!mounted) return;
-    await precacheImage(const AssetImage('assets/splash.png'), context);
+    await precacheImage(const AssetImage('assets/splash.jpg'), context);
     WidgetsBinding.instance.allowFirstFrame();
     // a abertura aparece antes de começar o trabalho pesado
-    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 150));
     if (!mounted) return;
     _criarJogo();
     final lojaPronta = loja.iniciar();
-    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    await Future<void>.delayed(const Duration(milliseconds: 1350));
     if (!mounted) return;
     setState(() => abrindo = false);
     await lojaPronta.timeout(const Duration(seconds: 4), onTimeout: () {});

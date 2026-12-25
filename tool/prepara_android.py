@@ -12,7 +12,7 @@ def grava(arq, texto):
 
 M = 'android/app/src/main/AndroidManifest.xml'
 app_id = os.environ.get('ADMOB_APP_ID') or 'ca-app-pub-3940256099942544~3347511713'
-troca(M, r'android:label="[^"]*"', 'android:label="Porquinhos no Celeiro" android:allowBackup="false"')
+troca(M, r'android:label="[^"]*"', 'android:label="Porquinho Desafio" android:allowBackup="false"')
 troca(M, r'<application', '<uses-permission android:name="android.permission.INTERNET"/>\n    <application')
 troca(M, r'</application>', f'<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{app_id}"/>\n    </application>')
 
@@ -39,13 +39,13 @@ open(G, 'w').write('import java.util.Properties\n' + t)
 
 R = 'android/app/src/main/res'
 shutil.copytree('android_res', R, dirs_exist_ok=True)
-fundo = '<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><color android:color="#8FD6F5"/></item></layer-list>\n'
+fundo = '<layer-list xmlns:android="http://schemas.android.com/apk/res/android"><item><color android:color="#0080FB"/></item></layer-list>\n'
 for d in ('drawable', 'drawable-v21'):
     grava(f'{R}/{d}/launch_background.xml', fundo)
 for d, pai in (('values-v31', 'Light'), ('values-night-v31', 'Black')):
     grava(f'{R}/{d}/styles.xml', f'''<resources>
   <style name="LaunchTheme" parent="@android:style/Theme.{pai}.NoTitleBar">
-    <item name="android:windowSplashScreenBackground">#8FD6F5</item>
+    <item name="android:windowSplashScreenBackground">#0080FB</item>
     <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
   </style>
 </resources>

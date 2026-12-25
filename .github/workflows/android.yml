@@ -48,7 +48,7 @@ jobs:
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$KS_PASS" "$ALIAS" "$KEY_PASS" > android/key.properties
       - name: APK de teste (sem chave)
         if: env.HAS_KEY != 'true'
-        run: flutter build apk --debug --build-number=$BUILD_NUMBER --build-name=$BUILD_NAME
+        run: flutter build apk --release --build-number=$BUILD_NUMBER --build-name=$BUILD_NAME
       - name: APK e AAB assinados
         if: env.HAS_KEY == 'true'
         run: |

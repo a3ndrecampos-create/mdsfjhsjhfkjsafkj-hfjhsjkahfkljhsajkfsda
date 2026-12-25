@@ -6,19 +6,16 @@ class Abertura extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const sombra = [Shadow(offset: Offset(0, 4), color: Color(0xFF7A2F12))];
-    TextStyle t(double s, Color c) => TextStyle(fontSize: s, color: c, fontWeight: FontWeight.w800, height: 1.05, shadows: sombra);
+    TextStyle t(double s) => TextStyle(fontSize: s, color: Colors.white, fontWeight: FontWeight.w800, height: 1.05, shadows: sombra);
     return Scaffold(
+      backgroundColor: const Color(0xFF0080FB),
       body: Stack(fit: StackFit.expand, children: [
-        Image.asset('assets/splash.png', fit: BoxFit.cover),
+        Image.asset('assets/splash.jpg', fit: BoxFit.cover, alignment: Alignment.bottomCenter),
         SafeArea(
-          child: Column(children: [
-            const SizedBox(height: 40),
-            Text('Porquinhos', style: t(54, const Color(0xFFFFD92E))),
-            Text('no Celeiro', style: t(34, Colors.white)),
-            const Spacer(),
-            Text(T.from, style: t(15, Colors.white)),
-            Text(T.autor, style: t(24, Colors.white)),
-            const SizedBox(height: 24),
+          child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+            Text(T.from, style: t(15)),
+            Text(T.autor, style: t(24)),
+            const SizedBox(height: 16),
           ]),
         ),
       ]),

@@ -1,6 +1,6 @@
 /// Textos do app (pt-BR).
 class T {
-  static const titulo = 'Porquinhos no Celeiro';
+  static const titulo = 'Porquinho Desafio';
   static const from = 'From';
   static const autor = 'Andre Campos';
   static const pro = 'Plano Pro';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Porquinhos no Celeiro</title>
+<title>Porquinho Desafio</title>
 <meta name="claude:search" content="Quebra-cabeça para celular em que se toca nos porquinhos para eles saírem do tabuleiro, correrem pela estrada e entrarem no celeiro. Visual colorido de fazenda desenhado por código.">
 <style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:#2f6b2a}
@@ -183,7 +183,7 @@ function panel(html,btns){over=true;ov.innerHTML='<div>'+html+'</div>';ov.style.
 function play(n){level=n;start()}
 const CEU=[['#9edb5c','#6cbb42'],['#8fdcc4','#4fb59a'],['#d9c765','#b09a3c'],['#ffc766','#e79a3c'],['#a9d4f5','#6fa6da'],['#b9a6ee','#8470c4']];
 function showMap(){over=true;const tot=Object.values(PG().stars).reduce((a,b)=>a+b,0),tem=6,agora=Math.min(FIM,PG().max),PX=[50,73,58,28,44,66,73,46,27,48],PY=PX.map((_,m)=>150+m*92),ALT=1048;
- ov.innerHTML='<div class="map"><header><h2>Porquinhos no Celeiro</h2><div class="chips"><span>⭐ '+tot+'</span><span>🪙 '+sv.coins+'</span><span>🚩 '+Math.min(FIM,PG().max-1)+' / '+FIM+'</span></div><nav>'+DIF.map((x,d)=>'<button class="'+(d===sv.d?'on':aberto(d)?'':'off')+'">'+(aberto(d)?'':'🔒 ')+x.nome+'</button>').join('')+'</nav><p class="aviso">'+DF().vidas+' vidas por fase</p></header><main></main><footer><button class="rd" aria-label="Som">'+(sv.som?'🔊':'🔇')+'<small>Som</small></button><button class="go">▶ JOGAR<small>fase '+agora+'</small></button></footer></div>';
+ ov.innerHTML='<div class="map"><header><h2>Porquinho Desafio</h2><div class="chips"><span>⭐ '+tot+'</span><span>🪙 '+sv.coins+'</span><span>🚩 '+Math.min(FIM,PG().max-1)+' / '+FIM+'</span></div><nav>'+DIF.map((x,d)=>'<button class="'+(d===sv.d?'on':aberto(d)?'':'off')+'">'+(aberto(d)?'':'🔒 ')+x.nome+'</button>').join('')+'</nav><p class="aviso">'+DF().vidas+' vidas por fase</p></header><main></main><footer><button class="rd" aria-label="Som">'+(sv.som?'🔊':'🔇')+'<small>Som</small></button><button class="go">▶ JOGAR<small>fase '+agora+'</small></button></footer></div>';
  ov.style.display='flex';const trilha=ov.querySelector('main'),[bs,bj]=ov.querySelectorAll('footer button');let atual;
  ov.querySelectorAll('nav button').forEach((bt,d)=>bt.onclick=()=>{if(aberto(d)){sv.d=d;save();showMap()}else ov.querySelector('.aviso').textContent='Complete as '+FIM+' fases do '+DIF[d-1].nome+' para liberar o '+DIF[d].nome});
  bs.onclick=()=>{sv.som=!sv.som;save();showMap()};bj.onclick=()=>play(agora);
