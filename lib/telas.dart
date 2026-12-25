@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'l10n/textos.dart';
 
 class Abertura extends StatelessWidget {
-  const Abertura({super.key});
+  const Abertura({super.key, required this.progresso});
+  final ValueNotifier<double> progresso;
   @override
   Widget build(BuildContext context) {
     const sombra = [Shadow(offset: Offset(0, 4), color: Color(0xFF7A2F12))];
@@ -15,7 +16,22 @@ class Abertura extends StatelessWidget {
           child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
             Text(T.from, style: t(15)),
             Text(T.autor, style: t(24)),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 48),
+              child: ValueListenableBuilder<double>(
+                valueListenable: progresso,
+                builder: (_, alvo, __) => TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: alvo),
+                  duration: const Duration(milliseconds: 250),
+                  builder: (_, v, __) => ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(value: v, minHeight: 12, color: const Color(0xFFFFD35A), backgroundColor: const Color(0x80000000)),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
           ]),
         ),
       ]),

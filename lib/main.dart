@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -23,7 +24,9 @@ class _JogoState extends State<Jogo> {
   final loja = Loja();
   final anuncios = Anuncios();
   late final WebViewController web;
-  bool abrindo = true, carregado = false;
+  bool abrindo = true;
+  final progresso = ValueNotifier<double>(0.05);
+  final pronto = Completer<void>();
 
   @override
   void initState() {
@@ -37,7 +40,12 @@ class _JogoState extends State<Jogo> {
       ..setBackgroundColor(const Color(0xFF2F6B2A))
       ..addJavaScriptChannel('App', onMessageReceived: (m) => _mensagem(m.message))
       ..setNavigationDelegate(NavigationDelegate(
-        onPageFinished: (_) => setState(() => carregado = true),
+        onProgress: (p) {
+          if (p / 100 > progresso.value) progresso.value = p / 100;
+        },
+        onPageFinished: (_) {
+          if (!pronto.isCompleted) pronto.complete();
+        },
         onNavigationRequest: (r) => r.url.startsWith('file:') ? NavigationDecision.navigate : NavigationDecision.prevent,
       ))
       ..loadFlutterAsset('assets/game/index.html');
@@ -53,7 +61,13 @@ class _JogoState extends State<Jogo> {
     if (!mounted) return;
     _criarJogo();
     final lojaPronta = loja.iniciar();
-    await Future<void>.delayed(const Duration(milliseconds: 1350));
+    // sai da abertura quando o jogo terminar de carregar (no máximo 8 s)
+    await Future.wait([
+      pronto.future.timeout(const Duration(seconds: 8), onTimeout: () {}),
+      Future<void>.delayed(const Duration(milliseconds: 600)),
+    ]);
+    progresso.value = 1;
+    await Future<void>.delayed(const Duration(milliseconds: 250));
     if (!mounted) return;
     setState(() => abrindo = false);
     await lojaPronta.timeout(const Duration(seconds: 4), onTimeout: () {});
@@ -125,10 +139,10 @@ class _JogoState extends State<Jogo> {
           if ('$r'.contains('sair')) await SystemNavigator.pop();
         },
         child: abrindo
-            ? const Abertura()
+            ? Abertura(progresso: progresso)
             : Scaffold(
                 backgroundColor: const Color(0xFF2F6B2A),
-                body: SafeArea(child: carregado ? WebViewWidget(controller: web) : const Center(child: CircularProgressIndicator())),
+                body: SafeArea(child: WebViewWidget(controller: web)),
               ),
       );
 }
