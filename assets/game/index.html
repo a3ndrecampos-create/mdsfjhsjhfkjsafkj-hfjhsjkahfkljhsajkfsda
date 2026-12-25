@@ -162,6 +162,7 @@ const save=()=>{try{localStorage.setItem('porq',JSON.stringify(sv))}catch(e){}};
 if(!sv.prog)sv.prog=[{max:sv.max,stars:sv.stars},{max:1,stars:{}},{max:1,stars:{}}];
 if(!sv.dez){sv.dez=1;sv.uses=[10,10,10]}
 sv.d=sv.d||0;
+if(!sv.dois){sv.dois=1;sv.uses=[2,2,2];try{localStorage.setItem('porq',JSON.stringify(sv))}catch(e){}}
 const App=window.App||null;let pendente=null,pausado=null;
 window.adFechado=()=>{const f=pendente;pendente=null;f&&f()};
 const comAnuncio=f=>()=>{if(App&&sv.wins>=3){if(pendente)return;sv.wins=0;save();pendente=f;App.postMessage('inter')}else f()};

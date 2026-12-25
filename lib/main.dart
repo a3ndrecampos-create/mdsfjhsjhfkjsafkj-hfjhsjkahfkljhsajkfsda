@@ -7,7 +7,8 @@ import 'loja.dart';
 import 'telas.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  // segura o primeiro quadro até a imagem da abertura ficar pronta
+  WidgetsFlutterBinding.ensureInitialized().deferFirstFrame();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   runApp(MaterialApp(title: T.titulo, debugShowCheckedModeBanner: false, theme: ThemeData(fontFamily: 'Baloo2', useMaterial3: true), home: const Jogo()));
 }
@@ -27,6 +28,10 @@ class _JogoState extends State<Jogo> {
   @override
   void initState() {
     super.initState();
+    _abrir();
+  }
+
+  void _criarJogo() {
     web = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFF2F6B2A))
@@ -36,12 +41,19 @@ class _JogoState extends State<Jogo> {
         onNavigationRequest: (r) => r.url.startsWith('file:') ? NavigationDecision.navigate : NavigationDecision.prevent,
       ))
       ..loadFlutterAsset('assets/game/index.html');
-    _abrir();
   }
 
   Future<void> _abrir() async {
+    await Future<void>.value();
+    if (!mounted) return;
+    await precacheImage(const AssetImage('assets/splash.png'), context);
+    WidgetsBinding.instance.allowFirstFrame();
+    // a abertura aparece antes de começar o trabalho pesado
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    if (!mounted) return;
+    _criarJogo();
     final lojaPronta = loja.iniciar();
-    await Future.delayed(const Duration(seconds: 2));
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
     if (!mounted) return;
     setState(() => abrindo = false);
     await lojaPronta.timeout(const Duration(seconds: 4), onTimeout: () {});
@@ -108,7 +120,7 @@ class _JogoState extends State<Jogo> {
   Widget build(BuildContext context) => PopScope(
         canPop: false,
         onPopInvokedWithResult: (saiu, _) async {
-          if (saiu) return;
+          if (saiu || abrindo) return;
           final r = await web.runJavaScriptReturningResult('voltar()');
           if ('$r'.contains('sair')) await SystemNavigator.pop();
         },
