@@ -31,6 +31,7 @@ jobs:
       - name: Criar pasta android
         run: |
           flutter create --platforms android --org br.com.andrecampos --project-name porquinhos .
+          rm -f test/widget_test.dart
           python3 tool/prepara_android.py
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
